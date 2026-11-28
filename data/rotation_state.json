@@ -1,0 +1,14 @@
+{
+ "mode": "paper",
+ "cash": 50.0,
+ "held": null,
+ "qty": 0.0,
+ "entry_price": 0.0,
+ "last_review": "2026-11-28",
+ "fees": 0.0,
+ "trades": 0,
+ "last_value": 50.0,
+ "log": [
+  "ROTACI\u00d3N (paper) 2026-11-28: efectivo (sin cambio)"
+ ]
+}
