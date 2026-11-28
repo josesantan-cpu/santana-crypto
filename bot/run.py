@@ -2,6 +2,7 @@
 
   python -m bot.run            corrida normal (papel)
   python -m bot.run --status   solo imprime el estado (para "cómo va el bot")
+  python -m bot.run --rotation estado de la rotación semanal (práctica)
   python -m bot.run --dry      valida que el código carga, sin red
   python -m bot.run --balance  fase 2 (solo lectura): lee el saldo de Kraken con las llaves del entorno
                                y lo manda por Telegram. No coloca órdenes.
@@ -12,7 +13,7 @@ import sys
 from datetime import datetime, timezone
 
 from . import config as C
-from . import grid, kraken, kraken_private, live, notify, signals
+from . import grid, kraken, kraken_private, live, notify, rotation, signals
 
 
 def _signal_line(price: float, pair: str = C.PAIR) -> str:
@@ -21,6 +22,20 @@ def _signal_line(price: float, pair: str = C.PAIR) -> str:
         return signals.summary_line(signals.record(pair, price))
     except Exception as e:  # noqa: BLE001
         return f"señal: no registrada ({str(e)[:80]})"
+
+
+def _rotation(today: str) -> None:
+    """Rotación semanal (28 nov 2026). En práctica solo anota y avisa; nunca rompe el tick del grid."""
+    if not C.ROTATION_ENABLED:
+        return
+    try:
+        rs, events = rotation.tick(today)
+    except Exception as e:  # noqa: BLE001
+        print(f"rotación: error {type(e).__name__}: {str(e)[:120]}")
+        return
+    if events:
+        print("\n".join(events))
+        notify.send("Santana crypto — rotación (práctica)\n" + "\n".join(events) + "\n\n" + rotation.status_text(rs))
 
 
 def main(argv: list[str]) -> int:
@@ -38,6 +53,10 @@ def main(argv: list[str]) -> int:
         return 0
     now = datetime.now(timezone.utc)
     today = now.date().isoformat()
+    if "--rotation" in argv:
+        print(rotation.status_text(rotation.load_state()))
+        return 0
+    _rotation(today)
 
     # Fase 2: órdenes reales en Kraken cuando LIVE=true (variable del repo). El papel sigue aparte.
     if kraken_private.live_enabled():

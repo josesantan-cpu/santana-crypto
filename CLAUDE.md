@@ -25,6 +25,11 @@
   26 nov 2026: José aprobó "Corrige esos últimos dos": `LEVEL_SPACING_PCT = 0.02` (antes 0.01) y comisión real
   `FEE_MAKER = FEE_TAKER = 0.004` (antes 0.0016/0.0026). El filtro de tendencia (`LIVE_IGNORE_TREND`) sigue igual;
   cambiarlo requiere aprobación escrita.
+  28 nov 2026: José aprobó "la rotación semanal lenta con BTC, ETH, TRX, SOL y XRP, con los mismos $50" (`bot/rotation.py`,
+  parámetros `ROTATION_*` en config: SMA200 + alza de 30 días, revisión cada 7 días, una moneda a la vez o efectivo).
+  Arranca en PRÁCTICA (`ROTATION_MODE = "paper"`): solo registra en `data/rotation_state.json` / `data/rotation.jsonl`
+  (no borrar) y avisa por Telegram; no coloca órdenes ni toca el grid LIVE de TRX. Pasar a "live" (y apagar el grid)
+  requiere nueva aprobación escrita de José tras ver la práctica.
 - Estado vivo en `data/live_state.json` / `data/live_fills.jsonl`; el papel sigue en `data/state.json`.
   Al preguntar "cómo va el bot de cripto" con LIVE activo, reportar el estado LIVE.
 - Rutas de Kraken: solo las documentadas en docs.kraken.com (públicas y privadas listadas en kraken_private.py).

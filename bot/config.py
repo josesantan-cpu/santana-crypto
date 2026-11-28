@@ -60,6 +60,18 @@ LIVE_IGNORE_TREND = True        # prueba de tubería con $50 (José, 12 nov 2026
 TAPE_FILTER = True
 TAPE_SELL_PRESSURE = 0.40
 
+# Rotación semanal lenta (José, 28 nov 2026: "Apruebo la rotación semanal lenta con BTC, ETH, TRX, SOL y XRP, con los
+# mismos $50"). Empieza en PRÁCTICA: solo anota y avisa; no coloca órdenes ni toca el grid LIVE.
+# Simulación 26 jun 2025 – 28 nov 2026 (521 días, comisión 0.4%): SMA200 + alza 30 d semanal → $50 a $67.48, peor caída −24%,
+# 28 operaciones; comprar y aguantar las 5 → $32.71. Se eligió 200/30 (no el 150/30 que dio más) para no ajustar de más.
+ROTATION_ENABLED = True
+ROTATION_MODE = "paper"         # "paper" = práctica. Pasar a "live" requiere aprobación escrita de José.
+ROTATION_PAIRS = {"BTC": "XBTUSD", "ETH": "ETHUSD", "TRX": "TRXUSD", "SOL": "SOLUSD", "XRP": "XRPUSD"}
+ROTATION_SMA_DAYS = 200
+ROTATION_MOM_DAYS = 30
+ROTATION_EVERY_DAYS = 7
+ROTATION_CAPITAL_USD = 50.0
+
 # Operación
 CHECK_INTERVAL_MIN = 15         # frecuencia de la corrida (GitHub Actions)
 MIN_ORDER_USD = 10.0            # Kraken no acepta órdenes menores (~0.0001 BTC)
