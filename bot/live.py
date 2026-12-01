@@ -338,6 +338,29 @@ def range_stop(s: State, ohlc: list[dict], today: str, ordermin: float) -> list[
     return []
 
 
+def shutdown(s: State, price: float, today: str, ordermin: float) -> list[str]:
+    """Apagado definitivo aprobado por José (1 dic 2026). Idempotente: si ya se liquidó, no hace nada."""
+    if s.stopped_at.startswith("apagado"):
+        return []
+    n = cancel_all_mine(s)
+    time.sleep(1)
+    sync_balances(s)
+    pnl = 0.0
+    if s.coin >= ordermin:
+        qty = s.coin
+        kp.market_sell(_PAIR, qty, userref=C.LIVE_USERREF)
+        fee = qty * price * C.FEE_TAKER
+        pnl = (price - s.avg_cost) * qty - fee
+        s.realized_pnl += pnl
+        s.fees_paid += fee
+        _log_fill(today, "sell", price, qty, fee, pnl, "market-apagado")
+        time.sleep(2)
+        sync_balances(s)
+    s.active, s.stopped_at, s.days_inside, s.orders = False, f"apagado {today}", 0, []
+    return [f"APAGADO por José: {n} órdenes canceladas, inventario {pair_cfg()['label']} vendido a mercado ~{fp(price)} "
+            f"({pnl:+.2f}). Saldo USD {s.cash:.2f}. El bot no vuelve a operar."]
+
+
 # --- cambio de par (José, 17 nov 2026) ----------------------------------------------
 
 def candidate_quality(pair: str) -> dict:
@@ -407,6 +430,13 @@ def tick(now_iso: str, today: str) -> tuple[State, float, list[str]]:
         events += reconcile_open(s)
     except Exception as e:  # noqa: BLE001
         events.append(f"ERROR conciliando: {e}")
+    if C.LIVE_SHUTDOWN:                      # 1 dic 2026: liquidar y no volver a operar
+        events += shutdown(s, price, today, ordermin)
+        s.last_price, s.last_check = price, now_iso
+        for e in events:
+            s.log.append(f"{now_iso[5:16].replace('T', ' ')} {e}")
+        save_state(s)
+        return s, price, events
     try:
         pair_before = s.pair
         if s.range_low and s.range_built != today:

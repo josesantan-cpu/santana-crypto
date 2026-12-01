@@ -51,6 +51,7 @@ class FakeKraken:
 
 def _patch(monkeypatch, fk, price=73000.0, tmp_path=None):
     monkeypatch.setenv("LIVE", "true")
+    monkeypatch.setattr(C, "LIVE_SHUTDOWN", False)   # las pruebas del grid corren con el bot encendido
     monkeypatch.setenv("KRAKEN_API_KEY", "k")
     monkeypatch.setenv("KRAKEN_API_SECRET", "eA==")
     for name in ("balance", "open_orders", "trades_history", "add_order", "cancel_order", "market_sell"):
@@ -244,3 +245,20 @@ def test_all_inventory_gets_a_sell_order_when_range_is_narrow():
     assert sells and abs(sum(o["qty"] for o in sells) - s.coin) < 1e-6
     assert all(o["price"] >= round(0.303762 * (1 + C.LEVEL_SPACING_PCT), 6) for o in sells)
     live.set_pair("XBTUSD", 1)
+
+
+def test_shutdown_cancels_sells_inventory_and_stays_off(tmp_path, monkeypatch):
+    fk = FakeKraken(usd=50.0)
+    _patch(monkeypatch, fk, tmp_path=tmp_path)
+    s, _, _ = live.tick("2026-12-01T21:00:00+00:00", "2026-12-01")      # grid encendido: coloca compras
+    buy = next(o for o in s.orders if o["side"] == "buy")
+    fk.fill(buy["txid"], buy["price"])
+    assert fk.bal["XXBT"] > 0
+    monkeypatch.setattr(C, "LIVE_SHUTDOWN", True)
+    s, _, ev = live.tick("2026-12-01T21:15:00+00:00", "2026-12-01")
+    assert any("APAGADO" in e for e in ev)
+    assert fk.bal["XXBT"] < 1e-9 and not fk.open
+    assert not s.active and s.stopped_at.startswith("apagado") and s.orders == []
+    n_open = len(fk.open)
+    s, _, ev = live.tick("2026-12-01T21:30:00+00:00", "2026-12-01")      # idempotente: no vuelve a operar
+    assert not any("APAGADO" in e for e in ev) and len(fk.open) == n_open and not s.active

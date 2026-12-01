@@ -34,6 +34,10 @@ LIVE_CAPITAL_USD = 50.0         # capital real aprobado por José (12 nov 2026):
 LIVE_USERREF = 20261112         # marca de nuestras órdenes en Kraken (userref); el bot solo toca órdenes con esta marca
 LIVE_MIN_ORDER_BTC = 0.00005    # mínimo de Kraken para XBT (se confirma en vivo con AssetPairs)
 
+# APAGADO DEFINITIVO (José, 1 dic 2026: "VAMOS A HACER ESO, LIQUIDA KRAKEN Y VAMOS CON ROBINHOOD IBIT").
+# True = en el próximo tick cancela las órdenes del bot, vende todo el inventario a mercado y no vuelve a operar.
+LIVE_SHUTDOWN = True
+
 # Pares LIVE (José, 17 nov 2026: "Configura el bot para que haga trades con TRX o BTC, así si una se sale de rango
 # no tengo que esperar a que vuelva ya que continuamos con la otra"). UN par a la vez con los mismos $50:
 # cuando el par activo se apaga por stop de rango, el bot pasa a otro si está en rango (el de rango más estrecho).
@@ -64,7 +68,7 @@ TAPE_SELL_PRESSURE = 0.40
 # mismos $50"). Empieza en PRÁCTICA: solo anota y avisa; no coloca órdenes ni toca el grid LIVE.
 # Simulación 26 jun 2025 – 28 nov 2026 (521 días, comisión 0.4%): SMA200 + alza 30 d semanal → $50 a $67.48, peor caída −24%,
 # 28 operaciones; comprar y aguantar las 5 → $32.71. Se eligió 200/30 (no el 150/30 que dio más) para no ajustar de más.
-ROTATION_ENABLED = True
+ROTATION_ENABLED = False       # 1 dic 2026: José pasa a opciones de IBIT en Robinhood; práctica detenida
 ROTATION_MODE = "paper"         # "paper" = práctica. Pasar a "live" requiere aprobación escrita de José.
 ROTATION_PAIRS = {"BTC": "XBTUSD", "ETH": "ETHUSD", "TRX": "TRXUSD", "SOL": "SOLUSD", "XRP": "XRPUSD"}
 ROTATION_SMA_DAYS = 200

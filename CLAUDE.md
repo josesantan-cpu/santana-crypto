@@ -30,6 +30,10 @@
   Arranca en PRÁCTICA (`ROTATION_MODE = "paper"`): solo registra en `data/rotation_state.json` / `data/rotation.jsonl`
   (no borrar) y avisa por Telegram; no coloca órdenes ni toca el grid LIVE de TRX. Pasar a "live" (y apagar el grid)
   requiere nueva aprobación escrita de José tras ver la práctica.
+  1 dic 2026: José ordenó por escrito "VAMOS A HACER ESO, LIQUIDA KRAKEN Y VAMOS CON ROBINHOOD IBIT, SOLO CON NUESTRA
+  ESTRATEGIA". `LIVE_SHUTDOWN = True` (config): el próximo tick cancela las órdenes del bot, vende el inventario a mercado y
+  el bot queda apagado para siempre (`stopped_at = "apagado …"`). `ROTATION_ENABLED = False`. Volver a operar requiere nueva
+  aprobación escrita. El trading de cripto sigue vía opciones de IBIT en Robinhood (fuera de este repo).
 - Estado vivo en `data/live_state.json` / `data/live_fills.jsonl`; el papel sigue en `data/state.json`.
   Al preguntar "cómo va el bot de cripto" con LIVE activo, reportar el estado LIVE.
 - Rutas de Kraken: solo las documentadas en docs.kraken.com (públicas y privadas listadas en kraken_private.py).
