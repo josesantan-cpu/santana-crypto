@@ -1,36 +1,21 @@
 {
- "active": true,
- "cash": 35.48,
- "coin": 41.03513592,
+ "active": false,
+ "cash": 47.25,
+ "coin": 0.0,
  "avg_cost": 0.3046170000355149,
  "range_low": 0.292006,
  "range_high": 0.313355,
  "range_built": "2026-12-01",
  "center": 0.292063,
- "orders": [
-  {
-   "side": "sell",
-   "price": 0.297904,
-   "qty": 20.51756796,
-   "level": 1,
-   "txid": "OOJMMU-R5YVH-3K2HJE"
-  },
-  {
-   "side": "sell",
-   "price": 0.303862,
-   "qty": 20.51756796,
-   "level": 2,
-   "txid": "O3BQ4W-572ST-GTWUOJ"
-  }
- ],
+ "orders": [],
  "round_trips": 3,
- "realized_pnl": -2.09384,
- "fees_paid": 0.49293787743519996,
+ "realized_pnl": -2.772640265316213,
+ "fees_paid": 0.5404125751648537,
  "days_inside": 0,
- "stopped_at": "",
+ "stopped_at": "apagado 2026-12-01",
  "stop_check_day": "2026-11-17",
- "last_price": 0.289697,
- "last_check": "2026-12-01T22:12:10.910749+00:00",
+ "last_price": 0.289232,
+ "last_check": "2026-12-01T22:27:14.377573+00:00",
  "log": [
   "11-12 17:36 LIVE activo: saldo USD 50.00, BTC 0.000000, m\u00ednimo de orden 6e-05 BTC",
   "11-12 17:36 rango reconstruido 71133\u201381180, centro 71834, 0 \u00f3rdenes reales",
@@ -96,7 +81,8 @@
   "12-01 17:41 tape vendedor (39% compra): compras en pausa",
   "12-01 18:41 tape normal (41% compra): compras reanudadas (0 colocadas)",
   "12-01 18:56 tape vendedor (40% compra): compras en pausa",
-  "12-01 20:26 tape normal (87% compra): compras reanudadas (0 colocadas)"
+  "12-01 20:26 tape normal (87% compra): compras reanudadas (0 colocadas)",
+  "12-01 22:27 APAGADO por Jos\u00e9: 2 \u00f3rdenes canceladas, inventario TRX/USD vendido a mercado ~0.289232 (-0.68). Saldo USD 47.25. El bot no vuelve a operar."
  ],
  "pair": "TRXUSD",
  "tape_paused": false
